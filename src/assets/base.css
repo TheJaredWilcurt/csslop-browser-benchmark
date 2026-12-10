@@ -1,6 +1,7 @@
 :root {
-  --bg: #223;
-  --text: #BBC;
+  --bg: #101B28;
+  --bg-lighter: #202B38;
+  --text: #DBDBDB;
 
 }
 
@@ -13,4 +14,5 @@
 body {
   background: var(--bg);
   color: var(--text);
+  font-family: Lato, sans-serif;
 }

@@ -15,7 +15,9 @@
   "ManifestComments": [],
   "dependencies": {
     "normalize.css": "^8.0.1",
+    "real-world-css-libraries": "^1.0.9",
     "vue": "^3.5.47",
+    "vue-doxen": "^0.13.5",
     "vue-options-api-constants-plugin": "^1.0.3"
   },
   "devDependencies": {
