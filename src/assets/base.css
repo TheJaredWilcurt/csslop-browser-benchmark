@@ -1,0 +1,16 @@
+:root {
+  --bg: #223;
+  --text: #BBC;
+
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
