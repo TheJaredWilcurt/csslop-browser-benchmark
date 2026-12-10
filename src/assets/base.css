@@ -14,5 +14,11 @@
 body {
   background: var(--bg);
   color: var(--text);
+}
+body,
+input,
+select,
+button,
+option {
   font-family: Lato, sans-serif;
 }

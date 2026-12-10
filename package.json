@@ -6,6 +6,8 @@
     "start": "npm run dev",
     "dev": "vite",
     "build": "vite build",
+    "prestart": "node ./scripts/pre/start.js",
+    "prebuild": "node ./scripts/pre/build.js",
     "preview": "npm run build && vite preview --port 4173",
     "lint": "eslint --ext .js,.vue src vite.config.js eslint.config.js",
     "fix": "npm run lint -- --fix",
@@ -17,7 +19,6 @@
     "normalize.css": "^8.0.1",
     "real-world-css-libraries": "^1.0.9",
     "vue": "^3.5.47",
-    "vue-doxen": "^0.13.5",
     "vue-options-api-constants-plugin": "^1.0.3"
   },
   "devDependencies": {

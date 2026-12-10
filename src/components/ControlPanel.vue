@@ -1,8 +1,15 @@
 <template>
   <div class="control-panel">
-    <VersionsSelect v-model="csslopVersion" />
-    <button @click="run">
-      Run all
+    <VersionsSelect
+      :modelValue="csslopVersion"
+      :loadingCSSLOP="loadingCSSLOP"
+      @update:modelValue="$emit('update:csslopVersion', $event)"
+    />
+    <button
+      :disabled="!selectedCount"
+      @click="$emit('run')"
+    >
+      Run benchmark on {{ selectedCount }} files
     </button>
   </div>
 </template>
@@ -15,16 +22,24 @@ export default {
   components: {
     VersionsSelect
   },
-  data: function () {
-    return {
-      csslopVersion: ''
-    };
-  },
-  methods: {
-    run: function () {
-      console.log('RUN');
+  props: {
+    csslopVersion: {
+      type: String,
+      default: undefined
+    },
+    loadingCSSLOP: {
+      type: Boolean,
+      default: false
+    },
+    selectedCount: {
+      type: Number,
+      default: undefined
     }
-  }
+  },
+  emits: [
+    'run',
+    'update:csslopVersion'
+  ]
 };
 </script>
 

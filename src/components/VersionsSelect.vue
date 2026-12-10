@@ -1,24 +1,33 @@
 <template>
-  <DoxenDropdown
-    :modelValue="modelValue"
-    label="CSSLOP Version"
-    :options="options"
-    @update:model-value="$emit('update:modelValue', $event)"
-  />
+  <div class="versions-select">
+    <label for="csslop-version-picker">CSSLOP Version:</label>
+    <select
+      id="csslop-version-picker"
+      :value="modelValue"
+      @change="$emit('update:modelValue', $event.target.value)"
+    >
+      <option
+        v-for="tag in allTags"
+        :value="tag"
+        :key="tag"
+      >v{{ tag }}</option>
+    </select>
+    <span v-if="latestTag && loadingCSSLOP" title="Loading">⏳️</span>
+    <span v-else-if="latestTag" title="Loaded">✔️</span>
+  </div>
 </template>
 
 <script>
-import { DoxenDropdown } from 'vue-doxen';
-
 export default {
   name: 'VersionsSelect',
-  components: {
-    DoxenDropdown
-  },
   props: {
     modelValue: {
       type: String,
       default: undefined
+    },
+    loadingCSSLOP: {
+      type: Boolean,
+      default: false
     }
   },
   emits: ['update:modelValue'],
@@ -55,19 +64,12 @@ export default {
       const patchValue = normalizedTag.replace('0.0.', '');
       // '77' -> 77
       const patchNumber = parseInt(patchValue);
+      // ['0.0.77', '0.0.76', '0.0.75', ...]
       let allTags = [];
       for (let i = patchNumber; i > 0; i--) {
         allTags.push('0.0.' + i);
       }
       return allTags;
-    },
-    options: function () {
-      return this.allTags.map((tag) => {
-        return {
-          name: 'v' + tag,
-          value: tag
-        };
-      });
     }
   },
   created: async function () {
@@ -76,3 +78,11 @@ export default {
   }
 };
 </script>
+
+<style>
+.versions-select {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+</style>

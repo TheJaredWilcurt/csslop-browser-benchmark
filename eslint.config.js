@@ -29,6 +29,11 @@ const config = [
     rules: {
       'import-x/no-unresolved': 'off',
       'import-x/no-unused-modules': 'off',
+      'vue/v-on-event-hyphenation': [
+        'error',
+        'never',
+        {}
+      ],
       'vuejs-accessibility/label-has-for': [
         'error',
         {
