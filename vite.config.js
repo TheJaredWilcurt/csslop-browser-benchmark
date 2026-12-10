@@ -20,8 +20,16 @@ const config = defineConfig({
               name: 'vue'
             },
             {
+              test: /node_modules\/vue-doxen/,
+              name: 'vue-doxen'
+            },
+            {
               test: /node_modules\/vue-options-api-constants-plugin/,
               name: 'vue-options-api-constants-plugin'
+            },
+            {
+              test: /node_modules\/real-world-css-libraries/,
+              name: 'real-world-css-libraries'
             },
             {
               test: /node_modules/,
