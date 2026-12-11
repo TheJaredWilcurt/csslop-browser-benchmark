@@ -1,7 +1,11 @@
 :root {
   --bg: #101B28;
   --bg-lighter: #202B38;
+  --bg-lightest: #A1B3C9;
   --text: #DBDBDB;
+  --green: #00C000;
+  --red: #C00000;
+  --red-text: #EB0000;
 }
 
 *,
@@ -27,11 +31,15 @@ option {
 }
 button:focus,
 select:focus {
-  outline: 2px solid #C00000;
+  outline: 2px solid var(--red);
 }
 
 input {
-  accent-color: #00C000;
+  accent-color: var(--green);
+}
+
+a {
+  color: var(--green);
 }
 
 button {
@@ -42,9 +50,9 @@ button {
   padding: 10px 20px;
   cursor: pointer;
   &:hover:not([disabled]) {
-    border: 2px solid #C00000;
+    border: 2px solid var(--red);
     background: transparent;
-    color: #00C000;
+    color: var(--green);
     padding: 8px 18px;
     font-weight: bold;
   }

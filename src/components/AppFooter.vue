@@ -40,12 +40,9 @@ export default {
   font-size: 11px;
   line-height: 1.5;
   text-align: center;
-  a {
-    color: #00C000;
-  }
 }
 .app-footer-github {
-  fill: #00C000;
+  fill: var(--green);
   width: 100px;
 }
 </style>

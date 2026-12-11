@@ -3,6 +3,7 @@
     <VersionsSelect
       :modelValue="csslopVersion"
       :loadingCSSLOP="loadingCSSLOP"
+      :running="running"
       @update:modelValue="$emit('update:csslopVersion', $event)"
     />
     <button
@@ -52,6 +53,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-around;
+  flex-wrap: wrap;
   padding: 2rem 0rem;
+  button {
+    margin: 0px 5px 2rem;
+  }
 }
 </style>

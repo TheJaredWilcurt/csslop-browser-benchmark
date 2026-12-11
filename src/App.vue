@@ -1,6 +1,7 @@
 <template>
   <div class="app-wrapper">
     <AppHeader />
+    <AppStatement />
     <main>
       <ControlPanel
         :csslopVersion="csslopVersion"
@@ -27,6 +28,7 @@ import { setScrollInDOM } from '@/helpers/setScrollInDOM.js';
 
 import AppFooter from '@/components/AppFooter.vue';
 import AppHeader from '@/components/AppHeader.vue';
+import AppStatement from '@/components/AppStatement.vue';
 import ControlPanel from '@/components/ControlPanel.vue';
 import BenchMark from '@/views/BenchMark.vue';
 
@@ -35,6 +37,7 @@ export default {
   components: {
     AppFooter,
     AppHeader,
+    AppStatement,
     BenchMark,
     ControlPanel
   },
@@ -67,5 +70,21 @@ export default {
   margin: 15rem auto;
   padding-top: 5rem;
   padding-bottom: 10rem;
+  transition: 2s ease all;
+}
+@media (width < 650px) {
+  .app-wrapper {
+    margin: 10rem auto;
+  }
+}
+@media (width < 380px) {
+  .app-wrapper {
+    margin: 5rem auto;
+  }
+}
+@media (width < 230px) {
+  .app-wrapper {
+    margin: 2.5rem auto;
+  }
 }
 </style>

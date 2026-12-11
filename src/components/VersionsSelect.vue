@@ -1,31 +1,34 @@
 <template>
   <div class="versions-select">
     <label for="csslop-version-picker">CSSLOP Version:</label>
-    <select
-      id="csslop-version-picker"
-      :value="modelValue"
-      @change="$emit('update:modelValue', $event.target.value)"
-    >
-      <option
-        v-for="tag in allTags"
-        :value="tag"
-        :key="tag"
-      >v{{ tag }}</option>
-    </select>
-    <img
-      v-if="latestTag && loadingCSSLOP"
-      alt="Loading"
-      class="version-select-load-status"
-      title="Loading"
-      :src="'/csslop-browser-benchmark/icon-processing.png'"
-    />
-    <img
-      v-else-if="latestTag"
-      alt="Loaded"
-      class="version-select-load-status"
-      :title="'Loaded CSSLOP v' + modelValue"
-      :src="'/csslop-browser-benchmark/icon-complete.png'"
-    />
+    <span class="versions-select-picker-icon">
+      <select
+        id="csslop-version-picker"
+        :disabled="running"
+        :value="modelValue"
+        @change="$emit('update:modelValue', $event.target.value)"
+      >
+        <option
+          v-for="tag in allTags"
+          :value="tag"
+          :key="tag"
+        >v{{ tag }}</option>
+      </select>
+      <img
+        v-if="latestTag && loadingCSSLOP"
+        alt="Loading"
+        class="version-select-load-status"
+        title="Loading"
+        :src="'/csslop-browser-benchmark/icon-processing.png'"
+      />
+      <img
+        v-else-if="latestTag"
+        alt="Loaded"
+        class="version-select-load-status"
+        :title="'Loaded CSSLOP v' + modelValue"
+        :src="'/csslop-browser-benchmark/icon-complete.png'"
+      />
+    </span>
   </div>
 </template>
 
@@ -38,6 +41,10 @@ export default {
       default: undefined
     },
     loadingCSSLOP: {
+      type: Boolean,
+      default: false
+    },
+    running: {
       type: Boolean,
       default: false
     }
@@ -97,6 +104,8 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-bottom: 2rem;
+  transition: 2s ease all;
   label {
     font-weight: bold;
   }
@@ -108,7 +117,19 @@ export default {
     padding: 2px 10px;
   }
 }
+.versions-select-picker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
 .version-select-load-status {
   max-height: 30px;
+}
+@media (width < 320px) {
+  .versions-select {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
 </style>

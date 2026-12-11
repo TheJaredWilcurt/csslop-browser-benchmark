@@ -68,6 +68,7 @@
     {{ totalTime / 1000 }}s
     <em>({{ percentDone }}% done)</em>
   </div>
+  <PastRuns ref="pastRuns" />
 </template>
 
 <script>
@@ -75,12 +76,17 @@ import realWorldLibraries from 'real-world-css-libraries/metadata.json' with { t
 
 import { flushPromises } from '@/helpers/flushPromises.js';
 
+import PastRuns from '@/components/PastRuns.vue';
+
 const DOWNLOADING = 'Downloading';
 const PROCESSING = 'Processing';
 const COMPLETE = 'Complete';
 
 export default {
   name: 'BenchMark',
+  components: {
+    PastRuns
+  },
   props: {
     csslopVersion: {
       type: String,
@@ -205,6 +211,7 @@ export default {
         }
       }
       this.$emit('running', false);
+      this.$refs.pastRuns.addRun(this.totalTime, this.selectedLibraries, this.csslopVersion);
       document.getElementById('github-logo').scrollIntoView({
         behavior: 'smooth',
         block: 'center',
@@ -272,12 +279,12 @@ export default {
   justify-content: center;
   gap: 1rem;
   margin: 1.5rem 0rem 3.5rem;
-  color: #C00000;
+  color: var(--red-text);
   font-family: Melting Dessert, Lato, sans-serif;
   font-size: 40px;
   text-align: center;
   strong {
-    color: #00C000;
+    color: var(--green);
   }
   em {
     margin-bottom: 5px;
@@ -291,7 +298,7 @@ export default {
     width: fit-content;
     background: var(--bg);
     border-radius: 60px;
-    margin: -5rem auto 10rem;
+    margin: 15rem auto;
     padding: 10px 25px;
     transition: 0.5s ease transform;
   }
@@ -307,7 +314,6 @@ html[data-showresults="false"] .benchmark-results.benchmark-bottom {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 10rem;
   table {
     position: relative;
     width: 100%;
