@@ -27,7 +27,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="run in runs">
+        <tr
+          v-for="(run, runIndex) in runs"
+          :key="'run' + runIndex"
+        >
           <td align="center">{{ (new Date(run.timeStamp)).toLocaleDateString() }}</td>
           <td align="center">{{ (new Date(run.timeStamp)).toLocaleTimeString() }}</td>
           <td align="center">v{{ run.csslopVersion }}</td>
@@ -72,7 +75,7 @@ export default {
                   run.libraries &&
                   Array.isArray(run.libraries) &&
                   run.libraries.every((library) => {
-                    return library && typeof(library) === 'string'
+                    return library && typeof(library) === 'string';
                   })
                 );
               })
