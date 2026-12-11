@@ -1,12 +1,14 @@
 <template>
-  <div>
-    Total processing time: {{ totalTime / 1000 }}s
+  <div class="benchmark-results">
+    <strong>Total Processing Time:</strong>
+    {{ totalTime / 1000 }}s
+    <em>({{ percentDone }}% done)</em>
   </div>
   <div class="benchmark">
     <table>
       <thead>
         <tr>
-          <th>
+          <th title="Toggle all">
             <input
               v-model="all"
               :indeterminate="indeterminate"
@@ -16,7 +18,7 @@
             />
           </th>
           <th>Library</th>
-          <th>Version</th>
+          <th style="font-size: 12px;">Version</th>
           <th>Size</th>
           <th>Minified</th>
           <th>Status</th>
@@ -26,6 +28,8 @@
       <tbody>
         <tr
           v-for="(library, libraryIndex) in libraries"
+          :id="library.fileName.toLowerCase().replaceAll('.', '-')"
+          @click="libraries[libraryIndex].selected = !libraries[libraryIndex].selected"
           :key="library.fileName"
         >
           <td align="center">
@@ -36,23 +40,33 @@
             />
           </td>
           <td>{{ library.name }}</td>
-          <td align="center">{{ library.version }}</td>
+          <td style="font-size: 12px;text-align: center;">{{ library.version }}</td>
           <td align="right">{{ (Math.round(library.size / 1024 * 100) / 100).toLocaleString() }}KB</td>
           <td align="right">{{ (Math.round(library.output / 1024 * 100) / 100).toLocaleString() }}KB</td>
           <td
             align="center"
+            style="font-size: 0px;"
             :key="library.status"
           >
-            <span :title="library.status">
-              <template v-if="library.status === DOWNLOADING">⬇️</template>
-              <template v-if="library.status === PROCESSING">🏃‍➡️</template>
-              <template v-if="library.status === COMPLETE">✔️</template>
-            </span>
+            <img
+              v-if="library.status"
+              :alt="library.status"
+              :src="'/csslop-browser-benchmark/icon-' + library.status.toLowerCase() + '.png'"
+              :title="library.status"
+            />
           </td>
           <td align="center">{{ library.duration.toLocaleString() }}ms</td>
         </tr>
       </tbody>
     </table>
+  </div>
+  <div
+    id="benchmark-results"
+    class="benchmark-results benchmark-bottom"
+  >
+    <strong>Total Processing Time:</strong>
+    {{ totalTime / 1000 }}s
+    <em>({{ percentDone }}% done)</em>
   </div>
 </template>
 
@@ -75,6 +89,7 @@ export default {
   },
   emits: [
     'loadingCSSLOP',
+    'running',
     'selectedCount'
   ],
   constants: {
@@ -135,18 +150,49 @@ export default {
       await this.$nextTick();
       await flushPromises();
     },
+    getCsslop: async function () {
+      const version = this.csslopVersion;
+      if (!version) {
+        return;
+      }
+      this.$emit('loadingCSSLOP', true);
+      return import(
+        /* @vite-ignore */
+        'https://unpkg.com/@thejaredwilcurt/csslop@' + version + '/index.js'
+      )
+        .then(({ minifyCSS }) => {
+          this.csslop = minifyCSS;
+        })
+        .catch((error) => {
+          console.log(error);
+        })
+        .finally(() => {
+          this.$emit('loadingCSSLOP', false);
+        });
+    },
     run: async function () {
+      this.$emit('running', true);
+      if (typeof(this.csslop) !== 'function') {
+        await this.getCsslop();
+      }
       // Clear existing status before running
       for (let index = 0; index < this.libraries.length; index++) {
         const library = this.libraries[index];
         if (library.selected) {
-          this.libraries[index].status = status;
+          this.libraries[index].status = '';
+          this.libraries[index].duration = 0;
           this.libraries[index].key++;
         }
       }
 
       for (let index = 0; index < this.libraries.length; index++) {
         const library = this.libraries[index];
+        const id = library.fileName.toLowerCase().replaceAll('.', '-');
+        document.getElementById(id).scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'nearest'
+        });
         if (library.selected) {
           await this.updateStatus(index, DOWNLOADING);
           const libraryCSS = await this.getLibrary(library.fileName);
@@ -158,6 +204,12 @@ export default {
           await this.updateStatus(index, COMPLETE);
         }
       }
+      this.$emit('running', false);
+      document.getElementById('github-logo').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+        inline: 'nearest'
+      });
     }
   },
   computed: {
@@ -185,21 +237,22 @@ export default {
         total = total + library.duration;
       });
       return total;
+    },
+    percentDone: function () {
+      const done = this.selectedLibraries
+        .filter((library) => {
+          return library.status === COMPLETE;
+        })
+        .length;
+      if (done === this.selectedCount) {
+        return 100;
+      }
+      return Math.round((done / this.selectedCount) * 1000) / 10;
     }
   },
   watch: {
-    csslopVersion: function (version) {
-      this.$emit('loadingCSSLOP', true);
-      import(
-        /* @vite-ignore */
-        'https://unpkg.com/@thejaredwilcurt/csslop@' + version + '/index.js'
-      )
-        .then(({ minifyCSS }) => {
-          this.csslop = minifyCSS;
-        })
-        .finally(() => {
-          this.$emit('loadingCSSLOP', false);
-        });
+    csslopVersion: function () {
+      this.getCsslop();
     },
     selectedCount: function (amount) {
       this.$emit('selectedCount', amount);
@@ -207,19 +260,74 @@ export default {
   },
   created: function () {
     this.initializeLibraries();
+    this.getCsslop();
   }
 };
 </script>
 
 <style>
+.benchmark-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0rem 3.5rem;
+  color: #C00000;
+  font-family: Melting Dessert, Lato, sans-serif;
+  font-size: 40px;
+  text-align: center;
+  strong {
+    color: #00C000;
+  }
+  em {
+    margin-bottom: 5px;
+    font-family: Lato, sans-serif;
+    font-size: 22px;
+    font-style: normal;
+  }
+  &.benchmark-bottom {
+    position: sticky;
+    bottom: 10px;
+    width: fit-content;
+    background: var(--bg);
+    border-radius: 60px;
+    margin: -5rem auto 10rem;
+    padding: 10px 25px;
+    transition: 0.5s ease transform;
+  }
+}
+html[data-showresults="true"] .benchmark-results.benchmark-bottom {
+  transform: translateY(0px);
+}
+html[data-showresults="false"] .benchmark-results.benchmark-bottom {
+  transform: translateY(85px);
+}
+
 .benchmark {
   display: flex;
   align-items: center;
   justify-content: center;
   padding-bottom: 10rem;
   table {
+    position: relative;
     width: 100%;
     max-width: 800px;
+    border-collapse: collapse;
+  }
+  thead th {
+    position: sticky;
+    top: 0px;
+    background: var(--bg);
+    height: 30px;
+  }
+  tr:hover {
+    background: #FFF2;
+  }
+  td,
+  img {
+    height: 30px;
+    margin: 0px;
+    padding: 0px;
   }
 }
 </style>

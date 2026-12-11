@@ -12,8 +12,20 @@
         :key="tag"
       >v{{ tag }}</option>
     </select>
-    <span v-if="latestTag && loadingCSSLOP" title="Loading">⏳️</span>
-    <span v-else-if="latestTag" title="Loaded">✔️</span>
+    <img
+      v-if="latestTag && loadingCSSLOP"
+      alt="Loading"
+      class="version-select-load-status"
+      title="Loading"
+      :src="'/csslop-browser-benchmark/icon-processing.png'"
+    />
+    <img
+      v-else-if="latestTag"
+      alt="Loaded"
+      class="version-select-load-status"
+      :title="'Loaded CSSLOP v' + modelValue"
+      :src="'/csslop-browser-benchmark/icon-complete.png'"
+    />
   </div>
 </template>
 
@@ -66,7 +78,8 @@ export default {
       const patchNumber = parseInt(patchValue);
       // ['0.0.77', '0.0.76', '0.0.75', ...]
       let allTags = [];
-      for (let i = patchNumber; i > 0; i--) {
+      // v0.0.40 and below require dependencies that don't load over CDN
+      for (let i = patchNumber; i > 40; i--) {
         allTags.push('0.0.' + i);
       }
       return allTags;
@@ -83,6 +96,19 @@ export default {
 .versions-select {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
+  label {
+    font-weight: bold;
+  }
+  select {
+    background: var(--bg);
+    color: var(--text);
+    border: 0px;
+    border-radius: 50px;
+    padding: 2px 10px;
+  }
+}
+.version-select-load-status {
+  max-height: 30px;
 }
 </style>

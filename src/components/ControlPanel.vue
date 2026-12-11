@@ -6,7 +6,7 @@
       @update:modelValue="$emit('update:csslopVersion', $event)"
     />
     <button
-      :disabled="!selectedCount"
+      :disabled="!selectedCount || running"
       @click="$emit('run')"
     >
       Run benchmark on {{ selectedCount }} files
@@ -28,6 +28,10 @@ export default {
       default: undefined
     },
     loadingCSSLOP: {
+      type: Boolean,
+      default: false
+    },
+    running: {
       type: Boolean,
       default: false
     },
