@@ -107,6 +107,7 @@ export default {
   },
   data: function () {
     return {
+      firstRun: true,
       all: true,
       libraries: [],
       loadingCSSLOP: false,
@@ -164,7 +165,7 @@ export default {
         return;
       }
       this.$emit('loadingCSSLOP', true);
-      return import(
+      await import(
         /* @vite-ignore */
         'https://unpkg.com/@thejaredwilcurt/csslop@' + version + '/index.js'
       )
@@ -176,6 +177,7 @@ export default {
         })
         .finally(() => {
           this.$emit('loadingCSSLOP', false);
+          this.autoRun();
         });
     },
     run: async function () {
@@ -240,10 +242,11 @@ export default {
       console.log({ 'window.lastRun': window.lastRun });
     },
     autoRun: async function () {
-      if (window.location.search.includes('autorun=true')) {
-        if (typeof(this.csslop) !== 'function') {
-          await this.getCsslop();
-        }
+      if (
+        this.firstRun &&
+        window.location.search.includes('autorun=true')
+      ) {
+        this.firstRun = false;
         this.run();
       }
     }
@@ -304,10 +307,9 @@ export default {
       this.$emit('selectedCount', amount);
     }
   },
-  created: async function () {
+  created: function () {
     this.initializeLibraries();
-    await this.getCsslop();
-    await this.autoRun();
+    this.getCsslop();
   }
 };
 </script>
