@@ -1,7 +1,11 @@
 <template>
   <div class="past-runs">
     <h2>Past Runs</h2>
-    <div class="past-runs-top">
+    <div v-if="!runs.length" style="text-align: center;">
+      <p>No past runs.</p>
+      <p>Click the <strong>"Run Benchmark"</strong> button at the top of the page.</p>
+    </div>
+    <div v-if="runs.length" class="past-runs-top">
       <div>
         <strong>Average:</strong>
         {{ average / 1000 }}s
@@ -21,7 +25,7 @@
         Show {{ showFileNames ? 'Files Amount' : 'File Names' }}
       </button>
     </div>
-    <table>
+    <table v-if="runs.length">
       <thead>
         <tr>
           <th>Date</th>
