@@ -239,8 +239,11 @@ export default {
       }));
       console.log({ 'window.lastRun': window.lastRun });
     },
-    autoRun: function () {
+    autoRun: async function () {
       if (window.location.search.includes('autorun=true')) {
+        if (typeof(this.csslop) !== 'function') {
+          await this.getCsslop();
+        }
         this.run();
       }
     }
@@ -304,7 +307,7 @@ export default {
   created: async function () {
     this.initializeLibraries();
     await this.getCsslop();
-    this.autoRun();
+    await this.autoRun();
   }
 };
 </script>
