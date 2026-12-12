@@ -94,7 +94,13 @@ export default {
   },
   created: async function () {
     await this.getLatestTag();
-    this.$emit('update:modelValue', this.latestTag.replace('v', ''));
+    const url = new URL(window.location);
+    const version = url.searchParams.get('version');
+    if (version && this.allTags.includes(version)) {
+      this.$emit('update:modelValue', version);
+    } else {
+      this.$emit('update:modelValue', this.latestTag.replace('v', ''));
+    }
   }
 };
 </script>
