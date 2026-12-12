@@ -219,6 +219,30 @@ export default {
         block: 'center',
         inline: 'nearest'
       });
+      window.lastRun = JSON.parse(JSON.stringify({
+        totalTimeMs: this.totalTime,
+        csslopVersion: this.csslopVersion,
+        selectedLibraries: this.selectedLibraries.map((library) => {
+          const {
+            duration,
+            fileName,
+            output,
+            size
+          } = library;
+          return {
+            fileName,
+            duration,
+            inputSize: size,
+            outputSize: output
+          };
+        })
+      }));
+      console.log({ 'window.lastRun': window.lastRun });
+    },
+    autoRun: function () {
+      if (window.location.search.includes('autorun=true')) {
+        this.run();
+      }
     }
   },
   computed: {
@@ -240,6 +264,13 @@ export default {
     selectedCount: function () {
       return this.selectedLibraries.length;
     },
+    selectedTotalSize: function () {
+      let totalSize = 0;
+      this.selectedLibraries.forEach((library) => {
+        totalSize = totalSize + library.size;
+      });
+      return totalSize;
+    },
     totalTime: function () {
       let total = 0;
       this.libraries.forEach((library) => {
@@ -248,15 +279,18 @@ export default {
       return total;
     },
     percentDone: function () {
+      let totalDoneSize = 0;
       const done = this.selectedLibraries
         .filter((library) => {
           return library.status === COMPLETE;
         })
-        .length;
+        .forEach((library) => {
+          totalDoneSize = totalDoneSize + library.size;
+        });
       if (done === this.selectedCount) {
         return 100;
       }
-      return Math.round((done / this.selectedCount) * 1000) / 10;
+      return Math.round((totalDoneSize / this.selectedTotalSize) * 1000) / 10;
     }
   },
   watch: {
@@ -267,9 +301,10 @@ export default {
       this.$emit('selectedCount', amount);
     }
   },
-  created: function () {
+  created: async function () {
     this.initializeLibraries();
-    this.getCsslop();
+    await this.getCsslop();
+    this.autoRun();
   }
 };
 </script>
