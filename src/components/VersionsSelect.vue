@@ -19,14 +19,14 @@
         alt="Loading"
         class="version-select-load-status"
         title="Loading"
-        :src="'/csslop-browser-benchmark/icon-processing.png'"
+        :src="'/csslop-browser-benchmark/icon-processing-green.png'"
       />
       <img
         v-else-if="latestTag"
         alt="Loaded"
         class="version-select-load-status"
         :title="'Loaded CSSLOP v' + modelValue"
-        :src="'/csslop-browser-benchmark/icon-complete.png'"
+        :src="'/csslop-browser-benchmark/icon-complete-green.png'"
       />
     </span>
   </div>

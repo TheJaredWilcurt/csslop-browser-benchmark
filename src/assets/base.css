@@ -61,3 +61,25 @@ button {
     cursor: default;
   }
 }
+
+table {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  border-collapse: collapse;
+}
+thead th {
+  position: sticky;
+  top: 0px;
+  background: var(--bg);
+  height: 30px;
+}
+tbody tr:hover {
+  background: #FFF2;
+}
+td,
+td img {
+  height: 30px;
+  margin: 0px;
+  padding: 0px;
+}

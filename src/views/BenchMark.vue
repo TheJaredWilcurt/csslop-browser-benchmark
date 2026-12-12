@@ -1,20 +1,21 @@
 <template>
   <div class="benchmark-results">
     <strong>Total Processing Time:</strong>
-    {{ totalTime / 1000 }}s
-    <em>({{ percentDone }}% done)</em>
+    <span>
+      {{ totalTime / 1000 }}s
+      <em>({{ percentDone }}% done)</em>
+    </span>
   </div>
   <div class="benchmark">
     <table>
       <thead>
         <tr>
           <th title="Toggle all">
-            <input
+            <CheckBox
               v-model="all"
-              :indeterminate="indeterminate"
-              type="checkbox"
               aria-label="Select/Unselect all table rows"
-              @input="setAllChecked"
+              :indeterminate="indeterminate"
+              @update:modelValue="setAllChecked"
             />
           </th>
           <th>Library</th>
@@ -33,10 +34,9 @@
           :key="library.fileName"
         >
           <td align="center">
-            <input
+            <CheckBox
               v-model="libraries[libraryIndex].selected"
               :aria-label="'Toggle running ' + library.name"
-              type="checkbox"
             />
           </td>
           <td>{{ library.name }}</td>
@@ -51,7 +51,7 @@
             <img
               v-if="library.status"
               :alt="library.status"
-              :src="'/csslop-browser-benchmark/icon-' + library.status.toLowerCase() + '.png'"
+              :src="'/csslop-browser-benchmark/icon-' + library.status.toLowerCase() + '-green.png'"
               :title="library.status"
             />
           </td>
@@ -76,6 +76,7 @@ import realWorldLibraries from 'real-world-css-libraries/metadata.json' with { t
 
 import { flushPromises } from '@/helpers/flushPromises.js';
 
+import CheckBox from '@/components/CheckBox.vue';
 import PastRuns from '@/components/PastRuns.vue';
 
 const DOWNLOADING = 'Downloading';
@@ -85,6 +86,7 @@ const COMPLETE = 'Complete';
 export default {
   name: 'BenchMark',
   components: {
+    CheckBox,
     PastRuns
   },
   props: {
@@ -129,7 +131,7 @@ export default {
     },
     setAllChecked: function () {
       this.libraries.forEach((library) => {
-        library.selected = !this.all;
+        library.selected = this.all;
       });
     },
     getLibrary: async function (fileName) {
@@ -212,7 +214,7 @@ export default {
       }
       this.$emit('running', false);
       this.$refs.pastRuns.addRun(this.totalTime, this.selectedLibraries, this.csslopVersion);
-      document.getElementById('github-logo').scrollIntoView({
+      document.getElementById('benchmark-results').scrollIntoView({
         behavior: 'smooth',
         block: 'center',
         inline: 'nearest'
@@ -273,23 +275,37 @@ export default {
 </script>
 
 <style>
+.benchmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .benchmark-results {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin: 1.5rem 0rem 3.5rem;
+  margin: 0.5rem 0rem 3.5rem;
   color: var(--red-text);
   font-family: Melting Dessert, Lato, sans-serif;
   font-size: 40px;
   text-align: center;
+  transition: 2s ease all;
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
   strong {
     color: var(--green);
   }
   em {
     margin-bottom: 5px;
     font-family: Lato, sans-serif;
-    font-size: 22px;
+    font-size: 0.55em;
     font-style: normal;
   }
   &.benchmark-bottom {
@@ -310,30 +326,9 @@ html[data-showresults="false"] .benchmark-results.benchmark-bottom {
   transform: translateY(85px);
 }
 
-.benchmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  table {
-    position: relative;
-    width: 100%;
-    max-width: 800px;
-    border-collapse: collapse;
-  }
-  thead th {
-    position: sticky;
-    top: 0px;
-    background: var(--bg);
-    height: 30px;
-  }
-  tr:hover {
-    background: #FFF2;
-  }
-  td,
-  img {
-    height: 30px;
-    margin: 0px;
-    padding: 0px;
+@media (width < 600px) {
+  .benchmark-results {
+    font-size: 30px;
   }
 }
 </style>
