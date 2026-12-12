@@ -26,9 +26,33 @@
         <tr>
           <th>Date</th>
           <th>Time</th>
-          <th>CSSLOP</th>
-          <th>Duration</th>
-          <th>Minified Files</th>
+          <th>
+            <span class="past-runs-very-short">
+              v
+            </span>
+            <span class="past-runs-short">
+              Vers
+            </span>
+            <span class="past-runs-long">
+              CSSLOP
+            </span>
+          </th>
+          <th>
+            <span class="past-runs-long">
+              Duration
+            </span>
+            <span class="past-runs-short">
+              Time
+            </span>
+          </th>
+          <th>
+            <span class="past-runs-long">
+              Minified Files
+            </span>
+            <span class="past-runs-short">
+              Files
+            </span>
+          </th>
           <th>Delete</th>
         </tr>
       </thead>
@@ -37,39 +61,91 @@
           v-for="(run, runIndex) in runs"
           :key="'run' + runIndex"
         >
-          <td align="center">{{ (new Date(run.timeStamp)).toLocaleDateString() }}</td>
-          <td align="center">{{ (new Date(run.timeStamp)).toLocaleTimeString() }}</td>
-          <td align="center">v{{ run.csslopVersion }}</td>
-          <td align="center">{{ (run.duration / 1000) }}s</td>
+          <td align="center">
+            <span class="past-runs-long">
+              {{ (new Date(run.timeStamp)).toLocaleDateString() }}
+            </span>
+            <span class="past-runs-short">
+              {{ (new Date(run.timeStamp)).toLocaleString([], { dateStyle: 'short' }) }}
+            </span>
+          </td>
+          <td align="center">
+            <span class="past-runs-long">
+              {{ (new Date(run.timeStamp)).toLocaleTimeString() }}
+            </span>
+            <span class="past-runs-short">
+              {{ (new Date(run.timeStamp)).toLocaleString([], { timeStyle: 'short' }) }}
+            </span>
+          </td>
+          <td align="center">
+            <span class="past-runs-long">
+              v{{ run.csslopVersion }}
+            </span>
+            <span class="past-runs-short">
+              {{ run.csslopVersion.split('.')[2] }}
+            </span>
+          </td>
+          <td align="center">
+            <span class="past-runs-long">
+              {{ (run.duration / 1000) }}s
+            </span>
+            <span class="past-runs-short">
+              {{ Math.round(run.duration / 1000) }}s
+            </span>
+          </td>
           <td v-if="showFileNames">{{ run.libraries.map((name) => name.replace('.css', '')).join(', ') }}</td>
           <td v-else align="center">{{ run.libraries.length }}</td>
-          <td align="center">
-            <span v-if="run.confirmDelete">
-              <a
-                v-text="'Keep'"
-                class="past-runs-keep-text"
-                href="#"
-                title="Keep this past run"
-                @click.prevent="run.confirmDelete = false"
-              ></a>&nbsp;<a
-                v-text="'Delete'"
-                class="past-runs-delete-text"
-                href="#"
-                title="Permanently delete this past run"
-                @click.prevent="deleteRun(runIndex)"
-              ></a>
+          <td style="font-size: 0px; text-align: center;">
+            <span
+              v-if="run.confirmDelete"
+              class="past-runs-confirmation"
+            >
+              <span class="past-runs-very-short">
+                <a
+                  v-text="'Keep'"
+                  href="#"
+                  title="Keep this past run"
+                  style="display:inline-block;font-size: 12px;margin-right:4px;"
+                  @click.prevent="run.confirmDelete = false"
+                ></a><a
+                  v-text="'Delete'"
+                  href="#"
+                  title="Permanently delete this past run"
+                  style="display:inline-block;font-size: 12px"
+                  @click.prevent="deleteRun(runIndex)"
+                ></a>
+              </span>
+              <span class="past-runs-long">
+                <a
+                  v-text="'Keep'"
+                  class="past-runs-keep-text"
+                  href="#"
+                  title="Keep this past run"
+                  @click.prevent="run.confirmDelete = false"
+                ></a><a
+                  v-text="'Delete'"
+                  class="past-runs-delete-text"
+                  href="#"
+                  title="Permanently delete this past run"
+                  @click.prevent="deleteRun(runIndex)"
+                ></a>
+              </span>
             </span>
-            <img
+            <span
               v-else
-              alt="Delete this past run"
-              class="past-runs-delete-icon"
-              tabindex="0"
-              role="button"
-              :src="'/csslop-browser-benchmark/icon-x.png'"
-              @click="run.confirmDelete = true"
-              @keyup.enter="run.confirmDelete = true"
-              @keydown.space.prevent="run.confirmDelete = true"
-            />
+              class="past-runs-delete-icon-container"
+            >
+              <img
+                alt="Delete this past run"
+                class="past-runs-delete-icon"
+                tabindex="0"
+                role="button"
+                :src="'/csslop-browser-benchmark/icon-x.png'"
+                @click="run.confirmDelete = true"
+                @keyup.enter="run.confirmDelete = true"
+                @keydown.space.prevent="run.confirmDelete = true"
+              />
+            </span>
           </td>
         </tr>
       </tbody>
@@ -204,6 +280,7 @@ export default {
   justify-content: center;
   flex-direction: column;
   margin-bottom: 10rem;
+  transition: 2s ease all;
   h2 {
     color: var(--green);
     font-family: Melting Dessert, Lato, sans-serif;
@@ -218,8 +295,18 @@ export default {
 .past-runs-top {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 1rem;
   width: 100%;
+  padding: 0rem 1rem;
+  transition: 2s ease all;
+}
+.past-runs-confirmation,
+.past-runs-delete-icon-container {
+  display: inline-block;
+  min-width: 93.25px;
+  font-size: 0px;
 }
 .past-runs-delete-icon {
   display: inline-block;
@@ -253,5 +340,63 @@ export default {
   padding-right: 5px;
   vertical-align: 0px;
   transform: translateY(2px);
+}
+.past-runs-short {
+  display: none;
+}
+.past-runs-very-short {
+  display: none;
+}
+@media (width < 700px) {
+  .past-runs {
+    margin-bottom: 8rem;
+  }
+}
+@media (width < 600px) {
+  .past-runs table {
+    font-size: 14px;
+  }
+  .past-runs-long {
+    display: none;
+  }
+  .past-runs-very-short + .past-runs-long {
+    display: inline-block;
+  }
+  .past-runs-short {
+    display: inline-block;
+  }
+}
+@media (width < 350px) {
+  .past-runs-very-short + .past-runs-short {
+    display: none;
+  }
+  .past-runs-very-short + .past-runs-long {
+    display: none;
+  }
+  .past-runs-very-short {
+    display: inline-block;
+  }
+}
+@media (width < 300px) {
+  .past-runs-top {
+    font-size: 14px;
+  }
+  .past-runs-confirmation,
+  .past-runs-delete-icon-container {
+    min-width: 0px;
+  }
+  .past-runs {
+    th {
+      font-size: 10px;
+    }
+    td {
+      &:nth-of-type(1),
+      &:nth-of-type(2),
+      &:nth-of-type(3),
+      &:nth-of-type(5) {
+        font-size: 10px;
+      }
+    }
+  }
 }
 </style>

@@ -39,7 +39,7 @@
               :aria-label="'Toggle running ' + library.name"
             />
           </td>
-          <td>{{ library.name }}</td>
+          <td><span :title="library.name">{{ library.name }}</span></td>
           <td style="font-size: 12px;text-align: center;">{{ library.version }}</td>
           <td align="right">{{ (Math.round(library.size / 1024 * 100) / 100).toLocaleString() }}KB</td>
           <td align="right">{{ (Math.round(library.output / 1024 * 100) / 100).toLocaleString() }}KB</td>
@@ -303,7 +303,7 @@ export default {
     color: var(--green);
   }
   em {
-    margin-bottom: 5px;
+    margin-bottom: 0.28em;
     font-family: Lato, sans-serif;
     font-size: 0.55em;
     font-style: normal;
@@ -316,7 +316,7 @@ export default {
     border-radius: 60px;
     margin: 15rem auto;
     padding: 10px 25px;
-    transition: 0.5s ease transform;
+    transition: 2s ease all, 0.5s ease transform;
   }
 }
 html[data-showresults="true"] .benchmark-results.benchmark-bottom {
@@ -326,9 +326,63 @@ html[data-showresults="false"] .benchmark-results.benchmark-bottom {
   transform: translateY(85px);
 }
 
+@media (width < 685px) {
+  .benchmark-results.benchmark-bottom {
+    font-size: 32px;
+  }
+}
+@media (width < 620px) {
+  .benchmark table {
+    font-size: 13px;
+  }
+}
 @media (width < 600px) {
+  .benchmark-results.benchmark-bottom {
+    font-size: 27px;
+  }
   .benchmark-results {
     font-size: 30px;
+  }
+}
+@media (width < 500px) {
+  .benchmark-results.benchmark-bottom {
+    font-size: 24px;
+    gap: 0.25rem;
+  }
+  .benchmark table {
+    th, td {
+      &:nth-of-type(4),
+      &:nth-of-type(5) {
+        display: none;
+      }
+    }
+  }
+}
+@media (width < 400px) {
+  .benchmark-results.benchmark-bottom {
+    font-size: 16px;
+  }
+  .benchmark {
+    th {
+      font-size: 11px;
+    }
+    th, td {
+      &:nth-of-type(2) span {
+        display: inline-block;
+        width: calc(100vw - 138px);
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      &:nth-of-type(3) {
+        display: none;
+      }
+    }
+  }
+}
+@media (width < 250px) {
+  .benchmark-results.benchmark-bottom {
+    font-size: 14px;
   }
 }
 </style>

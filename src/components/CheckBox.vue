@@ -6,9 +6,9 @@
     :src="icon"
     role="button"
     tabindex="0"
-    @click="toggle"
-    @keyup.enter="toggle"
-    @keydown.space.prevent="toggle"
+    @click.stop="toggle"
+    @keyup.enter.stop="toggle"
+    @keydown.space.prevent.stop="toggle"
   />
 </template>
 

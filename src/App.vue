@@ -72,6 +72,11 @@ export default {
   padding-bottom: 10rem;
   transition: 2s ease all;
 }
+@media (width < 700px) {
+  .app-wrapper {
+    padding-bottom: 5rem;
+  }
+}
 @media (width < 650px) {
   .app-wrapper {
     margin: 10rem auto;
@@ -85,6 +90,7 @@ export default {
 @media (width < 230px) {
   .app-wrapper {
     margin: 2.5rem auto;
+    padding-bottom: 4rem;
   }
 }
 </style>

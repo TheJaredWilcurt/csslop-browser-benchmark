@@ -40,9 +40,35 @@ export default {
   font-size: 11px;
   line-height: 1.5;
   text-align: center;
+  transition: 2s ease all;
 }
 .app-footer-github {
-  fill: var(--green);
   width: 100px;
+  fill: var(--green);
+  transition: 2s ease all;
+}
+@media (width < 550px) {
+  .app-footer {
+    gap: 1.5rem;
+  }
+  .app-footer-github {
+    width: 85px;
+  }
+}
+@media (width < 380px) {
+  .app-footer {
+    gap: 1.25rem;
+  }
+  .app-footer-github {
+    width: 75px;
+  }
+}
+@media (width < 300px) {
+  .app-footer {
+    gap: 1rem;
+  }
+  .app-footer-github {
+    width: 65px;
+  }
 }
 </style>
