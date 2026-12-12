@@ -1,8 +1,8 @@
 <template>
   <div class="app-wrapper">
     <AppHeader />
-    <AppStatement />
     <main>
+      <AppStatement />
       <ControlPanel
         :csslopVersion="csslopVersion"
         :loadingCSSLOP="loadingCSSLOP"
