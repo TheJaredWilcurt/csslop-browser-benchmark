@@ -5,25 +5,31 @@
     <link rel="shortcut icon" type="image/x-icon" href="favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CSSLOP Browser Benchmark</title>
+    <style>
+      #preload img {
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        width: 1px;
+        height: 1px;
+        opacity: 0.01;
+      }
+    </style>
     <link rel="stylesheet" href="https://TheJaredWilcurt.com/csslop/styles/fonts.css">
   </head>
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
-    <img
-      aria-hidden="true"
-      src="/csslop-browser-benchmark/icon-downloading.png"
-      style="position:absolute;top:0px;right:0px;width:1px;height:1px;opacity:0.01;"
-    />
-    <img
-      aria-hidden="true"
-      src="/csslop-browser-benchmark/icon-processing.png"
-      style="position:absolute;top:0px;right:0px;width:1px;height:1px;opacity:0.01;"
-    />
-    <img
-      aria-hidden="true"
-      src="/csslop-browser-benchmark/icon-complete.png"
-      style="position:absolute;top:0px;right:0px;width:1px;height:1px;opacity:0.01;"
-    />
+    <span id="preload">
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-downloading.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-processing.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-complete.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-dash.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-downloading-green.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-processing-green.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-complete-green.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-dash-green.png" />
+      <img aria-hidden="true" src="/csslop-browser-benchmark/icon-box.png" />
+    </span>
   </body>
 </html>
