@@ -296,7 +296,7 @@ export default {
           return browser.startsWith('Ladybird');
         }) || [];
       const ladyBird = ladyBirdMatch[0] || '';
-      const version = ladyBird.replace('Ladybird/','');
+      const version = ladyBird.replace('Ladybird/', '');
       return version || '';
     }
   },
