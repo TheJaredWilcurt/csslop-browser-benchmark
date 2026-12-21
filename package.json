@@ -18,30 +18,30 @@
   "dependencies": {
     "normalize.css": "^8.0.1",
     "real-world-css-libraries": "^1.0.9",
-    "vue": "^3.5.47",
+    "vue": "^3.5.48",
     "vue-options-api-constants-plugin": "^1.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "@vitejs/plugin-vue": "^6.1.1",
-    "eslint": "^10.16.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "eslint": "^10.17.0",
     "eslint-config-tjw-base": "^6.0.0",
     "eslint-config-tjw-import-x": "^1.0.2",
     "eslint-config-tjw-vue": "^4.0.2",
     "eslint-import-resolver-vite": "^2.2.0",
-    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-vue": "^10.13.0",
     "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "globals": "^17.15.0",
-    "vite": "^8.4.2",
+    "vite": "^8.4.5",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue-dev-tools-accessibility": "^0.5.8"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.15.0"
+      "version": "26.15.1"
     },
     "packageManager": {
       "name": "npm",

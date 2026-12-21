@@ -55,11 +55,11 @@ export default {
     },
     icon: function () {
       let icon = 'box';
-      if (this.indeterminate) {
-        icon = 'dash';
-      }
       if (this.modelValue) {
         icon = 'complete';
+      }
+      if (this.indeterminate) {
+        icon = 'dash';
       }
       return '/csslop-browser-benchmark/icon-' + icon + '.png';
     }

@@ -3,7 +3,7 @@
     <strong>Total Processing Time:</strong>
     <span>
       {{ totalTime / 1000 }}s
-      <em>({{ percentDone }}% done)</em>
+      <em>({{ percentDone || 0 }}% done)</em>
     </span>
   </div>
   <div class="benchmark">
@@ -66,7 +66,7 @@
   >
     <strong>Total Processing Time:</strong>
     {{ totalTime / 1000 }}s
-    <em>({{ percentDone }}% done)</em>
+    <em>({{ percentDone || 0 }}% done)</em>
   </div>
   <PastRuns ref="pastRuns" />
 </template>
@@ -253,13 +253,7 @@ export default {
   },
   computed: {
     indeterminate: function () {
-      const someRowsSelected = this.libraries.some((library) => {
-        return library.selected;
-      });
-      const someRowsUnselected = this.libraries.some((library) => {
-        return !library.selected;
-      });
-      return someRowsSelected && someRowsUnselected;
+      return this.libraries.length !== this.selectedLibraries.length;
     },
     selectedLibraries: function () {
       return this.libraries
