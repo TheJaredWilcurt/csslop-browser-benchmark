@@ -49,6 +49,17 @@
               Time
             </span>
           </th>
+          <th v-if="ladybirdVersion">
+            <span class="past-runs-very-short">
+              Ladybird
+            </span>
+            <span class="past-runs-short">
+              LB
+            </span>
+            <span class="past-runs-long">
+              Ladybird
+            </span>
+          </th>
           <th>
             <span class="past-runs-long">
               Minified Files
@@ -97,6 +108,11 @@
               {{ Math.round(run.duration / 1000) }}s
             </span>
           </td>
+          <td
+            v-if="ladybirdVersion"
+            v-html="run.ladybirdVersion.split('.').join('<wbr>.')"
+            align="center"
+          ></td>
           <td v-if="showFileNames">{{ run.libraries.map((name) => name.replace('.css', '')).join(', ') }}</td>
           <td v-else align="center">{{ run.libraries.length }}</td>
           <td style="font-size: 0px; text-align: center;">
@@ -198,6 +214,7 @@ export default {
                 return {
                   confirmDelete: false,
                   csslopVersion: run.csslopVersion,
+                  ladybirdVersion: run.ladybirdVersion || '',
                   timeStamp: new Date(run.timeStamp),
                   duration: run.duration,
                   libraries: run.libraries
@@ -213,6 +230,7 @@ export default {
       let runs = this.runs.map((run) => {
         return {
           csslopVersion: run.csslopVersion,
+          ladybirdVersion: run.ladybirdVersion || '',
           timeStamp: run.timeStamp,
           duration: run.duration,
           libraries: run.libraries
@@ -226,6 +244,7 @@ export default {
         confirmDelete: false,
         csslopVersion: version,
         timeStamp: Date.now(),
+        ladybirdVersion: this.ladybirdVersion,
         duration: totalTime,
         libraries: selectedLibraries.map((library) => {
           return library.fileName;
@@ -269,6 +288,16 @@ export default {
       return this.runs.map((run) => {
         return run.duration;
       });
+    },
+    ladybirdVersion: function () {
+      const browsers = window.navigator?.userAgent?.split(' ') || [];
+      const ladyBirdMatch = browsers
+        .filter((browser) => {
+          return browser.startsWith('Ladybird');
+        }) || [];
+      const ladyBird = ladyBirdMatch[0] || '';
+      const version = ladyBird.replace('Ladybird/','');
+      return version || '';
     }
   },
   created: function () {
@@ -381,7 +410,7 @@ export default {
     display: inline-block;
   }
 }
-@media (width < 300px) {
+@media (width < 320px) {
   .past-runs-top {
     font-size: 14px;
   }
